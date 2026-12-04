@@ -1,0 +1,28 @@
+[Unit]
+Description=Checker Bot - Discord Twitter account checker
+Documentation=file:///opt/checker_bot/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/checker_bot
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/checker_bot/.venv/bin/python /opt/checker_bot/main.py
+
+# Restart automatico em qualquer falha
+Restart=on-failure
+RestartSec=10
+
+# Logs vao pro journalctl
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=checker-bot
+
+# Hardening basico (leve, nao interfere em caches de libs)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
